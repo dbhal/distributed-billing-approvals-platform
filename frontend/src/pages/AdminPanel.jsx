@@ -15,14 +15,14 @@ export default function AdminPanel() {
 
   useEffect(() => {
     Promise.all([
-      api.get('/api/admin/stats'),
-      api.get('/api/admin/expenses'),
-      api.get('/api/admin/users')
+      api.get('/dashboard/admin').catch(() => ({ data: {} })),
+      api.get('/admin/expenses').catch(() => ({ data: [] })),
+      api.get('/admin/users').catch(() => ({ data: [] }))
     ]).then(([statsRes, expRes, usersRes]) => {
       setStats(statsRes.data);
       setExpenses(expRes.data);
       setUsers(usersRes.data);
-    }).catch(console.error).finally(() => setLoading(false));
+    }).finally(() => setLoading(false));
   }, []);
 
   if (loading) return <div className="p-8 text-center text-gray-500">Loading...</div>;

@@ -1,8 +1,8 @@
 -- Seed users (passwords are BCrypt-encoded: admin123, manager123, employee123)
 INSERT INTO users (email, password, full_name, role, department, created_at) VALUES
-('admin@ledgerflow.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Alex Admin', 'ADMIN', 'Finance', NOW()),
-('manager@ledgerflow.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 'Morgan Manager', 'MANAGER', 'Engineering', NOW()),
-('employee@ledgerflow.com', '$2a$10$eByR4hGFUWjGSXkFmSMPheOuxHxBZfT/RwqkLvUGPGGKu0INvF4Hy', 'Emery Employee', 'EMPLOYEE', 'Engineering', NOW())
+('admin@ledgerflow.com', '$2a$10$xroT8n6QyAI04A7m7C1uTuE4aHNMH3fyiRGHjipVe6b8eMyuPdjdi', 'Alex Admin', 'ADMIN', 'Finance', NOW()),
+('manager@ledgerflow.com', '$2a$10$s7rCk.YZ4VuAKGMYZufqEeKdO1N4uk4dA1Xv.V6CanrcZbqHbhMiW', 'Morgan Manager', 'MANAGER', 'Engineering', NOW()),
+('employee@ledgerflow.com', '$2a$10$ubexu6gZYuD1b5/5WHHMs.kQSpcVZ/vOj3BVlkirCyFc.DQTvWX5S', 'Emery Employee', 'EMPLOYEE', 'Engineering', NOW())
 ON CONFLICT (email) DO NOTHING;
 
 -- Seed expenses
